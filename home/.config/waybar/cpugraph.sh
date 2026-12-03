@@ -5,5 +5,5 @@
 set -e
 
 while true; do
-    gopsuinfo -c g -d "100ms" -t
+    gopsuinfo -c g -d "500ms" -t | sed "s/_/▁/g"
 done

@@ -26,6 +26,7 @@ in
           "custom/weather"
           "idle_inhibitor"
           "pulseaudio"
+          "custom/multicore_cpu"
           "memory"
           "battery"
           "clock"
