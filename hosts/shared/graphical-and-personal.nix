@@ -183,7 +183,8 @@
     slurp
     networkmanagerapplet
     obsidian
-    openscad-unstable
+    # Preview tests segfault under llvmpipe in the sandbox (2026.11-RC1).
+    (openscad-unstable.overrideAttrs { doCheck = false; })
     simple-scan
     spotify
     sublime4
