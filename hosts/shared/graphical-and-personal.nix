@@ -160,7 +160,16 @@
     inputs.oasis.packages.${pkgs.stdenv.hostPlatform.system}.oasis-client
     system-config-printer
     lazygit
-    google-chrome
+    # NVIDIA: decode video via VA-API/NVDEC, and keep CPU-decoded frames out of
+    # mapped GPU buffers (they overflow the 256M BAR1 and crash tabs).
+    (google-chrome.override {
+      commandLineArgs = lib.optionalString (lib.elem "nvidia" config.services.xserver.videoDrivers) (
+        lib.concatStringsSep " " [
+          "--enable-features=AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,VaapiOnNvidiaGPUs,VaapiIgnoreDriverChecks"
+          "--disable-gpu-memory-buffer-video-frames"
+        ]
+      );
+    })
     gphoto2
     kdePackages.dolphin
     zenity
