@@ -14,6 +14,8 @@ in
   age.secrets.yard-reno-env.file = ../../secrets/yard-reno-env.age;
   # SITE_PASSWORD=… for the sarai-house container
   age.secrets.sarai-house-env.file = ../../secrets/sarai-house-env.age;
+  # SITE_PASSWORD=… for the mf-bach-party container
+  age.secrets.mf-bach-party-env.file = ../../secrets/mf-bach-party-env.age;
   # read:packages token for pulling private images from ghcr.io
   age.secrets.ghcr-pull-token.file = ../../secrets/ghcr-pull-token.age;
   # HA_FLOORPLAN_KEY=… for the home.justbuchanan.com floorplan URL
@@ -78,6 +80,11 @@ in
       # House remodel model viewer; has its own password page.
       "sarai-house.justbuchanan.com".extraConfig = ''
         reverse_proxy localhost:3005
+      '';
+
+      # Bach party site (a friend's repo); has its own password page.
+      "mf-bach-party.justbuchanan.com".extraConfig = ''
+        reverse_proxy localhost:3006
       '';
 
       # Sensors only write. The UI and the rest of the API stay on the tailnet.
@@ -180,6 +187,23 @@ in
       ports = [ "127.0.0.1:3005:8080" ];
       user = "nobody";
       environmentFiles = [ config.age.secrets.sarai-house-env.path ];
+      labels."io.containers.autoupdate" = "registry";
+      extraOptions = [ "--read-only" ];
+    };
+
+    # Served at mf-bach-party.justbuchanan.com. Same setup as mexico2026 above,
+    # but the repo and image belong to areddy35 (justbuchanan is a collaborator,
+    # which is what lets the ghcr pull token read the private image).
+    mf_bach_party = {
+      image = "ghcr.io/areddy35/mf-bach-party:latest";
+      login = {
+        registry = "ghcr.io";
+        username = "justbuchanan";
+        passwordFile = config.age.secrets.ghcr-pull-token.path;
+      };
+      ports = [ "127.0.0.1:3006:8080" ];
+      user = "nobody";
+      environmentFiles = [ config.age.secrets.mf-bach-party-env.path ];
       labels."io.containers.autoupdate" = "registry";
       extraOptions = [ "--read-only" ];
     };

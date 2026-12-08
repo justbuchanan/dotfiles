@@ -104,6 +104,12 @@ in
     justin-srvbox
     justin-framework
   ];
+  # SITE_PASSWORD for the mf-bach-party site container (hosts/droplet2/webserver.nix)
+  "mf-bach-party-env.age".publicKeys = [
+    droplet2
+    justin-srvbox
+    justin-framework
+  ];
   # Classic GitHub token with only read:packages, so droplet2 can pull private
   # images from ghcr.io (e.g. ghcr.io/justbuchanan/mexico2026).
   "ghcr-pull-token.age".publicKeys = [
