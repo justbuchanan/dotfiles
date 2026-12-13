@@ -56,6 +56,19 @@ in
 # it finds libcuda/libnvcuvid from /run/opengl-driver/lib at runtime.
 
 {
+  # grain (keras dep) logging test fails on nixpkgs a349d4b.
+  nixpkgs.overlays = [
+    (final: prev: {
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (pyfinal: pyprev: {
+          grain = pyprev.grain.overridePythonAttrs (old: {
+            disabledTests = (old.disabledTests or [ ]) ++ [ "test_message_is_kept" ];
+          });
+        })
+      ];
+    })
+  ];
+
   # Camera RTSP passwords. Decrypted to /run/agenix/frigate-env, owned by the
   # frigate system user the module creates. Group-readable (0440) so the
   # standalone go2rtc service can read it too via SupplementaryGroups (it runs
