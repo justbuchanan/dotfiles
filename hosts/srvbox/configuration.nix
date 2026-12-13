@@ -33,6 +33,7 @@
     ./tailnet-https.nix
     ./claude-desktop.nix
     ./claude-remote-control.nix
+    ./rex.nix
     ../shared/backblaze.nix
     ../shared/prometheus-exporter.nix
     ../shared/base.nix

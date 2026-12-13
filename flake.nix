@@ -52,6 +52,15 @@
       url = "github:nmcbride/claude-desktop-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Superlogical's terminal multiplexer (prebuilt binary, stable channel).
+    # Follow our nixpkgs: the flake patchelfs the binary against its nixpkgs'
+    # glibc, and the login server dlopens the system's PAM modules, which need
+    # the system glibc (with rex's own pin, pam_unix.so failed to load).
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -71,6 +80,7 @@
       nixos-hardware,
       oasis,
       claude-desktop,
+      rex,
     }@inputs:
     {
       nixosConfigurations = {
