@@ -148,10 +148,14 @@ in
       ];
     };
 
+    # GitHub Actions rebuilds this on every push to main, and the autoupdate
+    # label deploys it the same way as mexico2026 below. The image is public, so
+    # it needs no login.
     thegrove_us = {
-      image = "ghcr.io/justbuchanan/thegrove.us";
+      image = "ghcr.io/justbuchanan/thegrove.us:latest";
       ports = [ "127.0.0.1:3002:3000" ];
       user = "nobody";
+      labels."io.containers.autoupdate" = "registry";
       extraOptions = [
         "--tmpfs=/site/_site:mode=1777"
         "--tmpfs=/site/.jekyll-cache:mode=1777"
