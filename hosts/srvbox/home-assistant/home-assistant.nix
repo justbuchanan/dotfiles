@@ -40,6 +40,14 @@ in
   services.home-assistant = {
     enable = true;
 
+    package = pkgs.home-assistant.override {
+      packageOverrides = _: super: {
+        python-roborock = super.python-roborock.overridePythonAttrs (old: {
+          pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "pycryptodome" ];
+        });
+      };
+    };
+
     extraComponents = [
       "default_config"
       "august"

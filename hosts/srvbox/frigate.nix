@@ -370,6 +370,14 @@ in
     acmeRoot = null;
   };
 
+  # The frigate module's skips replace nginx's defaults; restore them.
+  services.nginx.checkConfig.skips = [
+    "default_server_flag"
+    "try_files_is_evil_too"
+    "proxy_buffering_off"
+    "ssl_ecdh_curve"
+  ];
+
   networking.firewall.allowedTCPPorts = [
     8555 # go2rtc WebRTC (see above)
   ];
