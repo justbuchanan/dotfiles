@@ -68,6 +68,7 @@
     ncdu
     openssl
     psmisc
+    ripgrep
     sysstat
     tig
     tmux
