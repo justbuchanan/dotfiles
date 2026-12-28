@@ -59,6 +59,7 @@
     btop
     colordiff
     curlFull
+    dust
     git
     htop
     inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
