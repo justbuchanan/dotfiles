@@ -60,6 +60,32 @@
   };
   services.xserver.videoDrivers = [ "nvidia" ];
 
+  # The driver's built-in profiles cover other compositors but not niri, so it
+  # hoards freed VRAM (6 GB after 16 days).
+  # https://niri-wm.github.io/niri/Nvidia.html
+  environment.etc."nvidia/nvidia-application-profiles-rc.d/50-niri-vram.json".text = builtins.toJSON {
+    rules = [
+      {
+        pattern = {
+          feature = "procname";
+          matches = "niri";
+        };
+        profile = "Limit Free Buffer Pool On Wayland Compositors";
+      }
+    ];
+    profiles = [
+      {
+        name = "Limit Free Buffer Pool On Wayland Compositors";
+        settings = [
+          {
+            key = "GLVidHeapReuseRatio";
+            value = 0;
+          }
+        ];
+      }
+    ];
+  };
+
   # install firmware updater. Use with `fwupdmgr update`
   services.fwupd.enable = true;
 
