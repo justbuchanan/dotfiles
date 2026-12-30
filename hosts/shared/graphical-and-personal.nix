@@ -211,15 +211,7 @@
     # or packaging resolves it.
     # bambu-studio
     blender
-    # Fixed in nixpkgs#607502; drop once the lock includes it.
-    (prusa-slicer.overrideAttrs (old: {
-      patches = old.patches ++ [
-        (fetchpatch {
-          url = "https://raw.githubusercontent.com/NixOS/nixpkgs/6c25eb67978ac4bd8ab065da78d5a58ce6bae0bb/pkgs/by-name/pr/prusa-slicer/fix-clang-warnings.patch";
-          hash = "sha256-VUFsA62U/AjKBAIBfnBmo6BP/r8pmilsWBr/JYmQDjQ=";
-        })
-      ];
-    }))
+    prusa-slicer
     vlc
     # gives `wl-copy` and `wl-paste` for copy/pasting
     wl-clipboard

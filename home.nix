@@ -49,7 +49,8 @@
     lazygit
     transmission_4-qt
     libreoffice
-    mqtt-explorer
+    # Tests fail on the default Node 26.
+    (mqtt-explorer.override { nodejs = nodejs_24; })
     screen
     darktable
     docker-compose
